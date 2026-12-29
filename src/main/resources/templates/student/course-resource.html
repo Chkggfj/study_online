@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${course.name} + ' | 课程资源'">课程资源</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f5f6f8; }
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        .header { display: flex; align-items: center; justify-content: space-between; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f7f9fc; }
+        .empty { text-align: center; color: #999; padding: 60px 0; }
+        a { color: #1677ff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div>
+            <h1 th:text="${course.name}">课程名称</h1>
+            <div style="color: #666; margin-top: 6px;">课程资源</div>
+        </div>
+        <div>
+            <a th:href="@{/student/index}" style="color: #1677ff;">← 返回首页</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div th:if="${coursewareList != null and !#lists.isEmpty(coursewareList)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>资源名称</th>
+                    <th>大小</th>
+                    <th>上传时间</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${coursewareList}">
+                    <td th:text="${item.filename}"></td>
+                    <td th:text="${#numbers.formatDecimal(item.size / 1024, 0, 0)} + ' KB'"></td>
+                    <td th:text="${item.uploadTime != null ? #temporals.format(item.uploadTime,'yyyy-MM-dd HH:mm') : '-'}"></td>
+                    <td>
+                        <a th:href="@{${item.url}}" target="_blank">预览</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:if="${coursewareList == null or #lists.isEmpty(coursewareList)}" class="empty">
+            <i class="fa-solid fa-folder-open" style="font-size: 40px;"></i>
+            <div style="margin-top: 14px;">暂无资源</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>学生账号管理</title>
+    <link rel="stylesheet" th:href="@{/css/student/account.css}">
+</head>
+<body>
+<a href="/student/index" class="back-btn">← 返回首页</a>
+
+<div class="account-container">
+    <h2>学生账号信息</h2>
+
+    <!-- 提示信息 -->
+    <div th:if="${success}" class="alert success">
+        <span th:text="${success}"></span>
+    </div>
+    <div th:if="${error}" class="alert error">
+        <span th:text="${error}"></span>
+    </div>
+
+    <div style="text-align:center;">
+        <img th:src="${student.avatar != null ? student.avatar : '/images/default-avatar.jpeg'}" class="avatar" id="avatarPreview" alt="头像">
+        <br>
+        <button type="button" onclick="openAvatarModal()">修改头像</button>
+    </div>
+
+    <div class="info">
+        <div>账号： <span th:text="${student.account}"></span></div>
+        <div>姓名： <span th:text="${student.name}"></span></div>
+        <div>角色： <span th:text="${student.role}"></span></div>
+        <div>密码： ****** <button type="button" onclick="openPasswordModal()">修改密码</button></div>
+    </div>
+</div>
+
+<!-- 修改头像弹窗 -->
+<div id="avatarModal" class="modal">
+    <div class="modal-content">
+        <h3>修改头像</h3>
+        <form action="/account/avatar" method="post" enctype="multipart/form-data">
+            <input type="file" name="avatarFile" accept="image/*" required>
+            <div class="modal-actions">
+                <button type="submit">上传头像</button>
+                <button type="button" onclick="closeModal('avatarModal')">取消</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 修改密码弹窗 -->
+<div id="passwordModal" class="modal">
+    <div class="modal-content">
+        <h3>修改密码</h3>
+        <form action="/account/password" method="post" onsubmit="return checkPassword()">
+            <label>旧密码：</label>
+            <input type="password" name="oldPassword" required>
+            <label>新密码：</label>
+            <input type="password" id="newPassword" name="newPassword" required>
+            <small>必须包含字母、数字和特殊字符，至少6位</small>
+            <div class="modal-actions">
+                <button type="submit">确认修改</button>
+                <button type="button" onclick="closeModal('passwordModal')">取消</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script th:src="@{/js/student/account.js}"></script>
+</body>
+</html>

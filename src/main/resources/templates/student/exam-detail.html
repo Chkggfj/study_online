@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${exam.title}">考试详情</title>
+    <link rel="stylesheet" th:href="@{/css/student/exam-detail.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <a href="javascript:history.back()" class="back-btn">← 返回</a>
+    <h1 id="exam-title" th:text="${exam.title}"></h1>
+    <div class="meta">
+        <span>考试时间：<span th:text="${exam.startTime} + ' ~ ' + ${exam.endTime}"></span></span>
+        <span>状态：<span id="status" class="status"></span></span>
+        <span id="countdown-container" style="display: none;"><i class="fa-solid fa-clock"></i> <span id="countdown-timer">00:00:00</span></span>
+    </div>
+    <div id="questions-container"></div>
+    <button id="submitExam" class="submit-btn">提交考试</button>
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var initialExamId = /*[[${exam.id}]]*/ 0;
+    var initialExamTitle = /*[[${exam.title}]]*/ '考试详情';
+    var initialExamStartTime = /*[[${exam.startTime}]]*/ '';
+    var initialExamEndTime = /*[[${exam.endTime}]]*/ '';
+    /*]]>*/
+</script>
+<script th:src="@{/js/student/exam-detail.js}"></script>
+</body>
+</html>

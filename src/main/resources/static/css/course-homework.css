@@ -1,0 +1,209 @@
+/* ===== 作业项容器：强制一行显示 ===== */
+.homework-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border: 1px solid #e6eaf0;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    /* 新增：禁止换行，宽度不足时横向滚动 */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 16px; /* 增加子元素间距，避免挤在一起 */
+}
+
+.homework-item:hover {
+    background-color: #f5f9ff;
+    border-color: #cfe2ff;
+}
+
+/* ===== 标题：允许缩小，超长显示省略号 ===== */
+.title {
+    flex: 3;
+    font-weight: 500;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 80px; /* 保证最小宽度，避免被完全挤没 */
+}
+
+/* ===== 时间区域：禁止缩小，完整显示 ===== */
+.time {
+    flex: 2;
+    font-size: 13px;
+    color: #888;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* 时间区域内部的多个 span 也不换行 */
+.time span {
+    white-space: nowrap;
+}
+
+/* ===== 状态：禁止缩小 ===== */
+.status {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+/* 状态颜色 */
+.status.published {
+    color: #2f6fed;
+}
+
+.status.draft {
+    color: #6c757d;
+}
+
+.status.closed {
+    color: #adb5bd;
+}
+
+/* ===== 发布按钮：禁止缩小 ===== */
+.publish-btn {
+    padding: 4px 10px;
+    border: 1px solid #2f6fed;
+    background: #2f6fed;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.publish-btn:hover {
+    background: #1c54d1;
+}
+
+/* ===== 模态框样式（保持不变） ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 340px;
+    margin: 120px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #e6eaf0;
+}
+
+.modal-content h3 {
+    margin: 0;
+    color: #2f6fed;
+}
+
+.modal-content input,
+.modal-content select {
+    padding: 6px;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: #2f6fed;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #1c54d1;
+}
+
+.btn-cancel {
+    background: #f1f3f5;
+    border: 1px solid #ccc;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.delete-btn {
+    padding: 4px 10px;
+    border: 1px solid #dc3545;
+    background: #dc3545;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.delete-btn:hover {
+    background: #c82333;
+}
+
+/* 编辑按钮（作业 / 考试共用） */
+.edit-btn {
+    padding: 4px 10px;
+    border: 1px solid #2f6fed;
+    background: #fff;
+    color: #2f6fed;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.edit-btn:hover {
+    background: #eef4ff;
+}
+
+/* 考试列表：允许换行，操作按钮单独一行避免被挤出视口 */
+.exam-list-wrapper .homework-item.exam-row {
+    flex-wrap: wrap;
+    white-space: normal;
+    cursor: default;
+    row-gap: 10px;
+}
+
+.exam-list-wrapper .homework-item.exam-row .title,
+.exam-list-wrapper .homework-item.exam-row .time,
+.exam-list-wrapper .homework-item.exam-row .homework-classes,
+.exam-list-wrapper .homework-item.exam-row .status {
+    white-space: nowrap;
+}
+
+.exam-list-wrapper .exam-item-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+    padding-top: 4px;
+    border-top: 1px solid #f0f2f5;
+}
+
+.exam-list-wrapper .exam-item-actions .delete-btn {
+    margin-left: 0;
+}

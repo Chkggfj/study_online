@@ -1,0 +1,256 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.exam-top-bar {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e6eaf0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.exam-back-btn {
+    display: inline-flex;
+    align-items: center;
+    color: #1677ff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.exam-back-btn:hover {
+    text-decoration: underline;
+}
+
+.container {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+/* 左侧题目列表 */
+.sidebar {
+    width: 260px;
+    background: #fff;
+    border-right: 1px solid #ddd;
+    padding: 15px;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.question-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fff;
+    border: 1px solid #e6eaf0;
+    transition: 0.2s;
+}
+
+.question-item:hover {
+    background: #f6f8fa;
+    border-color: #cfe2ff;
+}
+
+.question-item.question-item-active {
+    background: #e6f4ff;
+    border-color: #1677ff;
+    box-shadow: 0 0 0 1px rgba(22, 119, 255, 0.2);
+}
+
+.question-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-secondary-outline {
+    background: #fff !important;
+    color: #666 !important;
+    border: 1px solid #d9d9d9 !important;
+}
+
+.btn-secondary-outline:hover {
+    border-color: #1677ff !important;
+    color: #1677ff !important;
+}
+
+/* 右侧内容区 */
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* 顶部题型导航 */
+.nav {
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.nav button {
+    margin-right: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background: #e6f0ff;
+    color: #1677ff;
+}
+
+.nav .active {
+    background: #1677ff;
+    color: #fff;
+}
+
+/* 表单区域 */
+.form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+label {
+    font-weight: 500;
+    margin-top: 8px;
+    display: block;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.option-group input {
+    width: calc(100% - 20px);
+    margin-bottom: 8px;
+}
+
+.btn {
+    background: #1677ff;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #125fd1;
+}
+
+/* 右下角发布按钮 */
+.save-btn {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    padding: 12px 20px;
+    background: #1677ff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.save-btn:hover {
+    background: #125fd1;
+}
+
+/* 模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 8px;
+}
+
+.modal-actions {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.btn-primary {
+    background: #1677ff;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.btn-primary:hover {
+    background: #125fd1;
+}
+
+.btn-cancel {
+    background: #f0f0f0;
+    color: #333;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-cancel:hover {
+    background: #e0e0e0;
+}
+.question-item {
+    background: #f5f5f5;
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 6px;
+    position: relative;
+}
+.question-preview {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+.delete-question-btn {
+    background: #ff4d4f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 5px;
+}
+.delete-question-btn:hover {
+    background: #ff7875;
+}

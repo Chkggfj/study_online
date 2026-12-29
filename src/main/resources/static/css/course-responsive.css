@@ -1,0 +1,19 @@
+/* ===== 小屏适配 ===== */
+@media (max-width: 768px) {
+    .course-sidebar {
+        width: 220px;
+        padding: 15px;
+    }
+    .content {
+        padding: 20px;
+    }
+    .notice-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .notice-classes,
+    .notice-read,
+    .notice-time {
+        white-space: normal;
+    }
+}

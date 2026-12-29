@@ -1,0 +1,23 @@
+/* ===== 班级列表表格响应式 ===== */
+.class-list {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.class-list table {
+    width: 100%;
+    min-width: 400px;
+    border-collapse: collapse;
+}
+
+.class-list th,
+.class-list td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.class-list th {
+    background: #f0f0f0;
+    font-weight: 500;
+}

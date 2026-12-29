@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>作业详情</title>
+    <link rel="stylesheet" th:href="@{/css/student/homework-detail.css}">
+</head>
+<body>
+
+<div class="container">
+    <a href="javascript:history.back()" class="back-btn">← 返回</a>
+    <h1 id="homework-title">加载中...</h1>
+    <div class="meta">
+        <span>截止时间：<span id="deadline"></span></span>
+        <span>状态：<span id="status" class="status"></span></span>
+    </div>
+    <div id="questions-container"></div>
+    <button id="submitHomework" class="submit-btn">提交作业</button>
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var homeworkData = /*[[${homework}]]*/ null;
+    console.log('=== homeworkData from template ===', homeworkData);
+    console.log('=== homeworkData.id ===', homeworkData ? homeworkData.id : 'N/A');
+    console.log('=== homeworkData.submitted ===', homeworkData ? homeworkData.submitted : 'N/A');
+    console.log('=== homeworkData.myAnswers ===', homeworkData ? homeworkData.myAnswers : 'N/A');
+    /*]]>*/
+</script>
+<script th:src="@{/js/student/homework-detail.js}"></script>
+</body>
+</html>

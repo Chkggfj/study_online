@@ -1,0 +1,15 @@
+package org.example.study_online.repository;
+
+import org.example.study_online.entity.Option;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface OptionRepository extends JpaRepository<Option, Long> {
+
+    List<Option> findByQuestionId(Long questionId);
+
+    void deleteByQuestionId(Long questionId);
+
+    
+}

@@ -1,0 +1,103 @@
+/* ===== 全局重置 ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+}
+
+/* ===== 主容器：防止溢出 ===== */
+.container {
+    display: flex;
+    min-width: 0;
+    height: 100vh;
+}
+
+/* ===== 左侧课程侧边栏：固定宽度，禁止压缩 ===== */
+.course-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.course-cover {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.course-name {
+    font-weight: bold;
+    margin: 12px 0;
+    text-align: center;
+    word-break: break-word;
+}
+
+.course-menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    text-decoration: none;
+    color: #333;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+
+.course-menu a i {
+    width: 24px;
+    text-align: center;
+    margin-right: 10px;
+}
+
+.course-menu a:hover {
+    background: #e6f0ff;
+    color: #1677ff;
+}
+
+.menu-active {
+    background: #e6f0ff !important;
+    color: #1677ff !important;
+}
+
+/* ===== 右侧内容区：弹性填充，防止溢出 ===== */
+.content {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 30px;
+}
+
+.content > div {
+    min-width: 0;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.add-class-btn {
+    background-color: #1677ff;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.add-class-btn:hover {
+    background-color: #125fd1;
+}

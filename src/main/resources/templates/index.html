@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>智学在线教学平台</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #1677ff, #52c41a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+
+        .login-box {
+            width: 380px;
+            background: #fff;
+            border-radius: 8px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-box h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 26px;
+            color: #333;
+        }
+
+        .login-box p {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .form-item {
+            margin-bottom: 20px;
+        }
+
+        .form-item input {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .form-item input:focus {
+            border-color: #1677ff;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #1677ff;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background-color: #4096ff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .remember-me label {
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h1>智学在线教学平台</h1>
+    <p>基于 Java Web 的在线学习管理系统</p>
+
+    <div th:if="${error != null}" style="color: red; text-align: center; margin-bottom: 20px;">
+        <span th:text="${error}"></span>
+    </div>
+
+    <form action="/user/login" method="post">
+        <div class="form-item">
+            <input type="text" name="account" placeholder="账号" required>
+        </div>
+        <div class="form-item">
+            <input type="password" name="password" placeholder="密码" required>
+        </div>
+        <div class="remember-me">
+            <input type="checkbox" name="rememberMe" id="rememberMe" value="true">
+            <label for="rememberMe">记住我（3小时内免登录）</label>
+        </div>
+        <button type="submit" class="login-btn">登 录</button>
+    </form>
+
+    <div class="footer">
+        © 毕业设计 | 智学在线教学平台
+    </div>
+</div>
+
+</body>
+</html>

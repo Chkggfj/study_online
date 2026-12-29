@@ -1,0 +1,649 @@
+/* 作业详情页面样式 */
+
+.container {
+    min-height: 100vh;
+    background-color: #f5f6f8;
+}
+
+/* 主内容 */
+.content {
+    padding: 24px;
+}
+
+/* 返回按钮 */
+.back-button {
+    margin-bottom: 20px;
+}
+
+.back-button a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background-color: #f0f0f0;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.back-button a:hover {
+    background-color: #e0e0e0;
+    color: #1677ff;
+}
+
+.back-button a i {
+    margin-right: 8px;
+}
+
+/* 作业标题和状态 */
+.homework-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.homework-header h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #333;
+}
+
+.homework-status {
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.status-draft {
+    background-color: #f0f0f0;
+    color: #666;
+}
+
+.status-published {
+    background-color: #e6f7ff;
+    color: #1677ff;
+}
+
+.status-closed {
+    background-color: #f6ffed;
+    color: #52c41a;
+}
+
+/* 导航标签 */
+.nav-tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.nav-tabs a {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    border: 1px solid #e8e8e8;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    color: #666;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.nav-tabs a:hover {
+    color: #1677ff;
+    border-color: #1677ff;
+}
+
+.nav-tabs a.active {
+    color: #1677ff;
+    border-color: #1677ff #1677ff transparent #1677ff;
+    background-color: #fff;
+}
+
+.nav-tabs a i {
+    margin-right: 8px;
+}
+
+/* 作业内容 */
+.homework-content {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.09);
+}
+
+/* 作业基本信息 */
+.homework-info {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.info-item label {
+    font-weight: 500;
+    margin-right: 8px;
+    color: #666;
+}
+
+.info-item span {
+    color: #333;
+}
+
+/* 题目列表 */
+.questions-list h3 {
+    margin-bottom: 16px;
+    font-size: 18px;
+    color: #333;
+}
+
+.question-item {
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    background-color: #fafafa;
+}
+
+.question-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.question-number {
+    margin-right: 12px;
+    color: #1677ff;
+}
+
+.question-type {
+    margin-right: 12px;
+    padding: 2px 8px;
+    background-color: #e6f7ff;
+    color: #1677ff;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.question-score {
+    color: #f5222d;
+    font-size: 14px;
+}
+
+.question-content {
+    margin-bottom: 16px;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* 选项 */
+.question-options {
+    margin-bottom: 16px;
+}
+
+.option-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.option-label {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    margin-right: 12px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.option-content {
+    flex: 1;
+    color: #333;
+}
+
+/* 正确答案 */
+.question-answer {
+    padding-top: 12px;
+    border-top: 1px solid #e8e8e8;
+    font-size: 14px;
+}
+
+.question-answer label {
+    font-weight: 500;
+    margin-right: 8px;
+    color: #666;
+}
+
+.question-answer span {
+    color: #1677ff;
+    font-weight: 500;
+}
+
+/* 空状态 */
+.empty-tip {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 14px;
+}
+
+/* 提交情况 */
+.submission-section {
+    margin-bottom: 32px;
+}
+
+.submission-section h4 {
+    margin-bottom: 16px;
+    font-size: 16px;
+    color: #333;
+}
+
+/* 学生列表 */
+.student-list {
+    margin-top: 16px;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.student-table th {
+    background-color: #f0f0f0;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 500;
+    color: #333;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.student-table td {
+    padding: 12px 16px;
+    color: #333;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.student-table tr:hover {
+    background-color: #fafafa;
+}
+
+.student-table .no-data {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 14px;
+}
+
+/* 按钮样式 */
+.btn-view-submission,
+.btn-submit-grade,
+.btn-close-detail {
+    padding: 6px 12px;
+    border: 1px solid #1677ff;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #1677ff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.btn-view-submission:hover,
+.btn-submit-grade:hover,
+.btn-close-detail:hover {
+    background-color: #e6f7ff;
+}
+
+.btn-submit-grade {
+    background-color: #1677ff;
+    color: #fff;
+    margin-right: 8px;
+}
+
+.btn-submit-grade:hover {
+    background-color: #40a9ff;
+}
+
+/* 状态标签 */
+.status-graded {
+    padding: 2px 8px;
+    background-color: #f6ffed;
+    color: #52c41a;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.status-ungraded {
+    padding: 2px 8px;
+    background-color: #fff7e6;
+    color: #fa8c16;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+/* 提交详情 */
+.submission-detail {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    background-color: #fafafa;
+}
+
+.submission-info {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+/* 学生答案和正确答案 */
+.student-answer,
+.correct-answer {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.student-answer label,
+.correct-answer label {
+    font-weight: 500;
+    margin-right: 8px;
+    color: #666;
+}
+
+.student-answer span,
+.correct-answer span {
+    color: #333;
+}
+
+/* 批阅结果 */
+.grade-result {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.grade-result label {
+    font-weight: 500;
+    margin-right: 8px;
+    color: #666;
+}
+
+.grade-correct {
+    color: #52c41a;
+    font-weight: 500;
+}
+
+.grade-incorrect {
+    color: #f5222d;
+    font-weight: 500;
+}
+
+.grade-pending {
+    color: #fa8c16;
+    font-weight: 500;
+}
+
+/* 批改按钮 */
+.grade-buttons {
+    margin-left: 16px;
+}
+
+.btn-grade-correct, .btn-grade-incorrect {
+    padding: 4px 12px;
+    border: 1px solid #e8e8e8;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    margin-right: 8px;
+}
+
+.btn-grade-correct {
+    background-color: #f6ffed;
+    color: #52c41a;
+    border-color: #b7eb8f;
+}
+
+.btn-grade-correct:hover {
+    background-color: #d9f7be;
+}
+
+.btn-grade-incorrect {
+    background-color: #fff1f0;
+    color: #f5222d;
+    border-color: #ffccc7;
+}
+
+.btn-grade-incorrect:hover {
+    background-color: #ffd1cf;
+}
+
+/* 批阅页脚 */
+.grading-footer {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.correct-count {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+}
+
+.correct-count label {
+    font-weight: 500;
+    margin-right: 8px;
+    color: #666;
+}
+
+.correct-count span {
+    font-weight: 500;
+    font-size: 16px;
+    color: #52c41a;
+}
+
+/* 统计功能样式 */
+.statistics-container {
+    margin-top: 20px;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 14px;
+}
+
+.error {
+    text-align: center;
+    padding: 40px 20px;
+    color: #f5222d;
+    font-size: 14px;
+}
+
+.no-data {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 14px;
+}
+
+.question-statistics {
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    background-color: #fafafa;
+}
+
+.question-statistics h4 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 16px;
+    color: #333;
+}
+
+.question-content {
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+}
+
+.question-options {
+    margin-bottom: 16px;
+}
+
+.option-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.option-item .option-label {
+    display: inline-block;
+    width: 20px;
+    font-weight: 500;
+    color: #1677ff;
+    margin-right: 8px;
+}
+
+.option-item .option-content {
+    flex: 1;
+    color: #333;
+}
+
+.correct-answer {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.correct-answer label {
+    font-weight: 500;
+    margin-right: 8px;
+    color: #666;
+}
+
+.correct-answer span {
+    color: #52c41a;
+    font-weight: 500;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.stat-item label {
+    font-weight: 500;
+    margin-right: 8px;
+    color: #666;
+}
+
+.stat-item span {
+    color: #333;
+    font-weight: 500;
+}
+
+.option-stats {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e8e8e8;
+}
+
+.option-stats h5 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #333;
+}
+
+.option-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.option-count-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    background-color: #f0f0f0;
+    border-radius: 16px;
+    font-size: 14px;
+}
+
+.option-count-item .option-label {
+    margin-right: 8px;
+    font-weight: 500;
+    color: #1677ff;
+}
+
+.option-count-item .option-count {
+    color: #333;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    .content {
+        margin-left: 0;
+        padding: 16px;
+    }
+    
+    .homework-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .nav-tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .option-counts {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

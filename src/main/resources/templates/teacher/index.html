@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>教师首页</title>
+    <link rel="stylesheet" th:href="@{/css/teacher/index.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ===== 左侧侧边栏 ===== -->
+    <div class="sidebar">
+
+        <div class="teacher-info">
+            <img th:src="${teacher.avatar != null ? teacher.avatar : '/images/default-avatar.jpeg'}"
+                 alt="头像"
+                 class="avatar">
+            <div>
+                <div th:text="${teacher.name}"></div>
+                <div th:text="${teacher.account}"></div>
+            </div>
+        </div>
+
+
+        <div class="menu">
+            <a href="#" onclick="showCourses(); return false;">我的课程</a>
+            <a href="#" onclick="showEditCourse(); return false;">编辑课程</a>
+            <a href="#" onclick="showDeleteCourse(); return false;">删除课程</a>
+            <a href="/teacher/account">账号管理</a>
+            <a href="/user/logout">退出登录</a>
+        </div>
+
+    </div>
+
+    <!-- ===== 右侧主内容 ===== -->
+    <div class="content">
+        <!-- 课程列表部分 -->
+        <div id="courses-section">
+            <div class="course-header">
+                <h2>我教的课程</h2>
+                <button class="add-course-btn" onclick="openCreateCourseModal()">+ 新建课程</button>
+            </div>
+
+            <div class="course-list">
+                    <th:block th:each="c : ${courseList}">
+                        <div th:if="${c != null}" class="course-card">
+                            <div class="course-card-content" th:onclick="|location.href='/teacher/course/detail/${c.id}'|">
+                                <img th:src="${c.coverImage != null ? c.coverImage : '/images/course-default.jpg'}">
+                                <div class="course-info">
+                                    <div class="course-name" th:text="${c.name}">课程名称</div>
+                                    <div class="course-teacher" th:text="'教师：' + ${teacher.name}">教师姓名</div>
+                                    <div class="course-time" th:text="'开课时间：' + ${c.startTime} + '-' + ${c.endTime}">开课时间</div>
+                                </div>
+                            </div>
+                        </div>
+                    </th:block>
+                    <div th:if="${courseList == null or #lists.isEmpty(courseList)}" class="empty-tip">
+                        暂无课程
+                    </div>
+                </div>
+        </div>
+
+        <!-- 编辑课程部分 -->
+        <div id="edit-course-section" style="display: none;">
+            <div class="course-header">
+                <h2>编辑课程</h2>
+            </div>
+            <div class="course-list">
+                <th:block th:each="c : ${courseList}">
+                    <div th:if="${c != null}" class="course-card" 
+                         th:data-course-id="${c.id}" 
+                         th:data-course-name="${c.name}" 
+                         th:data-course-start="${c.startTime}" 
+                         th:data-course-end="${c.endTime}" 
+                         onclick="openEditModal(this)">
+                        <img th:src="${c.coverImage != null ? c.coverImage : '/images/course-default.jpg'}">
+                        <div class="course-info">
+                            <div class="course-name" th:text="${c.name}">课程名称</div>
+                            <div class="course-teacher" th:text="'教师：' + ${teacher.name}">教师姓名</div>
+                            <div class="course-time" th:text="'开课时间：' + ${c.startTime} + '-' + ${c.endTime}">开课时间</div>
+                        </div>
+                    </div>
+                </th:block>
+                <div th:if="${courseList == null or #lists.isEmpty(courseList)}" class="empty-tip">
+                    暂无课程
+                </div>
+            </div>
+        </div>
+
+        <!-- 删除课程部分 -->
+        <div id="delete-course-section" style="display: none;">
+            <div class="course-header">
+                <h2>删除课程</h2>
+            </div>
+            <div class="course-list">
+                <th:block th:each="c : ${courseList}">
+                    <div th:if="${c != null}" class="course-card">
+                        <div class="course-card-content">
+                            <img th:src="${c.coverImage != null ? c.coverImage : '/images/course-default.jpg'}">
+                            <div class="course-info">
+                                <div class="course-name" th:text="${c.name}">课程名称</div>
+                                <div class="course-teacher" th:text="'教师：' + ${teacher.name}">教师姓名</div>
+                                <div class="course-time" th:text="'开课时间：' + ${c.startTime} + '-' + ${c.endTime}">开课时间</div>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <form th:action="@{/teacher/course/delete/{courseId}(courseId=${c.id})}" 
+                                  method="post" 
+                                  onsubmit="return confirm('确定要删除该课程吗？删除后课程下的所有班级、作业、考试等数据也将被删除。');">
+                                <button type="submit" class="delete-btn">删除</button>
+                            </form>
+                        </div>
+                    </div>
+                </th:block>
+                <div th:if="${courseList == null or #lists.isEmpty(courseList)}" class="empty-tip">
+                    暂无课程
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================== 新建课程弹窗 ================== -->
+<div id="createCourseModal" class="modal">
+    <div class="modal-content">
+        <h3>新建课程</h3>
+
+        <form action="/teacher/course/create" method="post" enctype="multipart/form-data">
+            <label>课程名称</label>
+            <input type="text" name="name" required>
+
+            <label>开课时间</label>
+            <input type="date" name="startTime" required>
+
+            <label>结课时间</label>
+            <input type="date" name="endTime" required>
+
+            <label>课程封面</label>
+            <input type="file" name="coverFile" accept="image/*">
+
+            <div class="modal-actions">
+                <button type="submit">创建</button>
+                <button type="button" onclick="closeCreateCourseModal()">取消</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ================== 编辑课程弹窗 ================== -->
+<div id="editCourseModal" class="modal">
+    <div class="modal-content">
+        <h3>编辑课程</h3>
+
+        <form id="editCourseForm" action="/teacher/course/update" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="id" id="editCourseId">
+            <label>课程名称</label>
+            <input type="text" name="name" id="editCourseName" required>
+
+            <label>开课时间</label>
+            <input type="date" name="startTime" id="editCourseStartTime" required>
+
+            <label>结课时间</label>
+            <input type="date" name="endTime" id="editCourseEndTime" required>
+
+            <label>课程封面</label>
+            <input type="file" name="coverFile" accept="image/*">
+
+            <div class="modal-actions">
+                <button type="submit">保存</button>
+                <button type="button" onclick="closeEditCourseModal()">取消</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+<script src="/js/teacher.js"></script>
+
+<script>
+    function openCreateCourseModal() {
+        document.getElementById('createCourseModal').style.display = 'flex';
+    }
+
+    function closeCreateCourseModal() {
+        document.getElementById('createCourseModal').style.display = 'none';
+    }
+
+    function openEditModal(element) {
+        const courseId = element.getAttribute('data-course-id');
+        const courseName = element.getAttribute('data-course-name');
+        const startTime = element.getAttribute('data-course-start');
+        const endTime = element.getAttribute('data-course-end');
+        
+        console.log('Editing course:', courseId, courseName, startTime, endTime);
+        
+        document.getElementById('editCourseId').value = courseId;
+        document.getElementById('editCourseName').value = courseName;
+        document.getElementById('editCourseStartTime').value = startTime;
+        document.getElementById('editCourseEndTime').value = endTime;
+        document.getElementById('editCourseModal').style.display = 'flex';
+    }
+
+    function closeEditCourseModal() {
+        document.getElementById('editCourseModal').style.display = 'none';
+    }
+
+    // 确保表单能够正确提交
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM loaded');
+        const editForm = document.getElementById('editCourseForm');
+        console.log('Edit form element:', editForm);
+        if (editForm) {
+            editForm.addEventListener('submit', function(e) {
+                console.log('Form submitted');
+                // 表单会正常提交，不需要阻止默认行为
+            });
+            
+            // 为保存按钮添加点击事件
+            const saveButton = editForm.querySelector('button[type="submit"]');
+            console.log('Save button:', saveButton);
+            if (saveButton) {
+                saveButton.addEventListener('click', function() {
+                    console.log('Save button clicked');
+                    editForm.submit();
+                });
+            }
+        }
+    });
+
+    function showCourses() {
+        document.getElementById('courses-section').style.display = 'block';
+        document.getElementById('edit-course-section').style.display = 'none';
+        document.getElementById('delete-course-section').style.display = 'none';
+    }
+
+    function showEditCourse() {
+        document.getElementById('courses-section').style.display = 'none';
+        document.getElementById('edit-course-section').style.display = 'block';
+        document.getElementById('delete-course-section').style.display = 'none';
+    }
+
+    function showDeleteCourse() {
+        document.getElementById('courses-section').style.display = 'none';
+        document.getElementById('edit-course-section').style.display = 'none';
+        document.getElementById('delete-course-section').style.display = 'block';
+    }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生首页</title>
+    <link rel="stylesheet" th:href="@{/css/student/index.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<body>
+
+<div class="container">
+    <!-- 左侧侧边栏 -->
+    <div class="sidebar">
+        <div class="student-info" id="studentInfo">
+            <!-- 动态加载学生信息 -->
+            <img class="avatar" src="/images/default-avatar.jpeg" alt="头像" onerror="this.src='/images/default-avatar.jpeg'">
+            <div class="name"></div>
+            <div class="account"></div>
+        </div>
+        <div class="menu">
+            <a data-section="courses"><i class="fa-solid fa-book"></i> 我的课程</a>
+            <a data-section="homework"><i class="fa-solid fa-pen-to-square"></i> 我的作业</a>
+            <a data-section="exam"><i class="fa-solid fa-vial"></i> 我的考试</a>
+            <a data-section="notice"><i class="fa-solid fa-bullhorn"></i> 我的通知</a>
+            <a href="/student/account"><i class="fa-solid fa-user-gear"></i> 账号管理</a>
+            <a href="/user/logout"><i class="fa-solid fa-right-from-bracket"></i> 退出登录</a>
+        </div>
+    </div>
+
+    <!-- 右侧主内容 -->
+    <div class="content">
+        <!-- 课程列表部分 -->
+        <div id="courses-section" class="section">
+            <div class="course-header">
+                <h2>我的课程</h2>
+                <!-- 无加入课程按钮 -->
+            </div>
+            <div class="course-list" id="course-list">
+                <!-- 动态渲染课程卡片 -->
+            </div>
+        </div>
+
+        <!-- 作业列表部分 -->
+        <div id="homework-section" class="section" style="display: none;">
+            <div class="course-header">
+                <h2>我的作业</h2>
+            </div>
+            <div id="homework-list" class="item-list"></div>
+        </div>
+
+        <!-- 考试列表部分 -->
+        <div id="exam-section" class="section" style="display: none;">
+            <div class="course-header">
+                <h2>我的考试</h2>
+            </div>
+            <div id="exam-list" class="item-list"></div>
+        </div>
+
+        <!-- 通知列表部分 -->
+        <div id="notice-section" class="section" style="display: none;">
+            <div class="course-header">
+                <h2>我的通知</h2>
+            </div>
+            <div id="notice-list" class="item-list"></div>
+        </div>`
+        
+    </div>
+</div>
+
+<script th:src="@{/js/student/index.js}"></script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${course.name}">课程管理</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- 拆分后的模块化样式 -->
+    <link rel="stylesheet" th:href="@{/css/course-layout.css}">
+    <link rel="stylesheet" th:href="@{/css/course-class.css}">
+    <link rel="stylesheet" th:href="@{/css/course-notice.css}">
+    <link rel="stylesheet" th:href="@{/css/course-resource.css}">
+    <link rel="stylesheet" th:href="@{/css/course-responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/course-homework.css}">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== 左侧课程侧边栏 ===== -->
+    <div class="course-sidebar">
+        <img class="course-cover"
+             th:src="${course.coverImage != null ? course.coverImage : '/images/course-default.jpg'}">
+
+        <div class="course-name" th:text="${course.name}">课程名称</div>
+
+        <div class="course-menu">
+            <a th:href="@{/teacher/course/detail/{id}(id=${course.id},type='class')}"
+               th:classappend="${contentType == null or contentType == 'class'} ? 'menu-active' : ''">
+                <i class="fa-solid fa-users"></i> 班级
+            </a>
+            <a th:href="@{/teacher/course/detail/{id}(id=${course.id},type='homework')}"
+               th:classappend="${contentType == 'homework'} ? 'menu-active' : ''">
+                <i class="fa-solid fa-pen-to-square"></i> 作业
+            </a>
+            <a th:href="@{/teacher/course/detail/{id}(id=${course.id},type='exam')}"
+               th:classappend="${contentType == 'exam'} ? 'menu-active' : ''">
+                <i class="fa-solid fa-vial"></i> 考试
+            </a>
+            <a th:href="@{/teacher/course/detail/{id}(id=${course.id},type='resource')}"
+               th:classappend="${contentType == 'resource'} ? 'menu-active' : ''">
+                <i class="fa-solid fa-folder-open"></i> 资源
+            </a>
+            <a th:href="@{/teacher/course/detail/{id}(id=${course.id},type='notice')}"
+               th:classappend="${contentType == 'notice'} ? 'menu-active' : ''">
+                <i class="fa-solid fa-bullhorn"></i> 通知
+            </a>
+            <a th:href="@{/teacher/index}" class="menu-home">
+                <i class="fa-solid fa-house"></i> 返回首页
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== 右侧主内容 ===== -->
+    <div class="content">
+
+        <!-- 错误提示 -->
+        <div th:if="${error}" class="alert alert-danger" style="margin-bottom: 20px; padding: 12px 16px; border-radius: 6px; background: #fff2f0; border: 1px solid #ffccc7; color: #a8071a;">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span th:text="${error}"></span>
+        </div>
+
+        <!-- 成功提示 -->
+        <div th:if="${message}" class="alert alert-success" style="margin-bottom: 20px; padding: 12px 16px; border-radius: 6px; background: #f6ffed; border: 1px solid #b7eb8f; color: #52c41a;">
+            <i class="fa-solid fa-circle-check"></i>
+            <span th:text="${message}"></span>
+        </div>
+
+        <!-- ===== 班级内容 ===== -->
+        <div th:if="${contentType == null or contentType == 'class'}">
+            <div class="content-header">
+                <a class="add-class-btn" th:href="@{/teacher/class/create-page(courseId=${course.id})}">
+                    + 新建班级
+                </a>
+            </div>
+            <div class="class-list">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>班级名称</th>
+                        <th>创建时间</th>
+                        <th style="text-align: center;">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="cls : ${classList}">
+                        <td th:text="${cls.className}"></td>
+                        <td th:text="${cls.createdAt != null ? #temporals.format(cls.createdAt,'yyyy-MM-dd HH:mm') : '—'}"></td>
+                        <td style="text-align: center;">
+                            <a th:href="@{/teacher/class/{classId}/students(classId=${cls.id})}"
+                               style="color: #1677ff; text-decoration: none; font-size: 14px; margin-right: 12px;">
+                                <i class="fa-solid fa-user-gear"></i> 管理学生
+                            </a>
+                            <form th:action="@{/teacher/class/delete/{classId}(classId=${cls.id})}" 
+                                  method="post" 
+                                  style="display: inline;"
+                                  onsubmit="return confirm('确定要删除该班级吗？删除后班级中的学生也将被移除。');">
+                                <button type="submit" 
+                                        style="background: none; border: none; color: #ff4d4f; cursor: pointer; font-size: 14px; text-decoration: none;">
+                                    <i class="fa-solid fa-trash"></i> 删除
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(classList)}">
+                        <td colspan="3" style="text-align:center;color:#999">当前课程暂无班级</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== 通知内容 ===== -->
+        <div th:if="${contentType == 'notice'}">
+            <div class="content-header">
+                <a class="add-class-btn" th:href="@{/teacher/course/notice/create-page(courseId=${course.id})}">
+                    + 新建通知
+                </a>
+            </div>
+            <div th:if="${noticeList != null and !#lists.isEmpty(noticeList)}">
+                <div th:each="n : ${noticeList}" class="notice-item">
+                    <a th:href="@{/teacher/course/notice/detail(courseId=${course.id},id=${n.id})}" class="notice-link">
+                        <div class="notice-header">
+                            <div class="notice-title" th:text="${n.title}">通知标题</div>
+                            <div class="notice-classes">
+                                收件班级：<span th:text="${n.classNames != null ? n.classNames : '全部班级'}"></span>
+                            </div>
+                            <div class="notice-read">
+                                已读：<span th:text="${n.readCount != null ? n.readCount : 0}">0</span>
+                                / <span th:text="${n.totalCount != null ? n.totalCount : 0}">0</span> 人
+                            </div>
+                            <div class="notice-time" th:text="${#temporals.format(n.createTime,'yyyy-MM-dd HH:mm')}"></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div th:if="${noticeList == null or #lists.isEmpty(noticeList)}"
+                 style="text-align: center; padding: 60px 20px; color: #999;">
+                <i class="fa-solid fa-inbox" style="font-size: 48px; margin-bottom: 15px; opacity: 0.3;"></i>
+                <div style="font-size: 16px;">暂无通知</div>
+            </div>
+        </div>
+
+        <!-- ===== 作业内容 ===== -->
+        <div th:if="${contentType == 'homework'}">
+            <div class="content-header">
+                <a class="add-class-btn" th:href="@{/teacher/course/homework/create-page(courseId=${course.id})}">
+                    + 新建作业
+                </a>
+            </div>
+            <div class="homework-list-wrapper">
+                <div th:each="h : ${homeworkList}" 
+                     class="homework-item"
+                     th:data-id="${h.id}">
+                    <div class="title" th:text="${h.title}">作业标题</div>
+                    <div class="time">
+                        <span th:if="${h.status.name() == 'PUBLISHED'}" 
+                              th:text="'截止时间：' + ${#temporals.format(h.deadline, 'yyyy-MM-dd HH:mm')} + ' 创建时间：' + ${#temporals.format(h.createTime, 'yyyy-MM-dd HH:mm')}">
+                        </span>
+                        <span th:if="${h.status.name() != 'PUBLISHED'}"
+                              th:text="${#temporals.format(h.createTime, 'yyyy-MM-dd HH:mm')}">
+                        </span>
+                    </div>
+                    <div class="homework-classes" 
+                         th:if="${homeworkClassNamesMap[h.id] != null and homeworkClassNamesMap[h.id] != ''}">
+                        <span th:text="'发布班级：' + ${homeworkClassNamesMap[h.id]}"></span>
+                    </div>
+                    <div class="status"
+                         th:classappend="${h.status.name() == 'PUBLISHED'} ? 'published' : (${h.status.name() == 'DRAFT'} ? 'draft' : 'closed')"
+                         th:text="${h.status}">
+                    </div>
+                   <button class="publish-btn"
+                            th:if="${h.status != null and h.status.name() == 'DRAFT'}"
+                            th:data-id="${h.id}"
+                            th:data-course="${courseId}">
+                        发布
+                    </button>
+                    <button class="edit-btn"
+                            th:data-id="${h.id}"
+                            th:data-status="${h.status.name()}">
+                        编辑
+                    </button>
+                    <button class="delete-btn"
+                            th:data-id="${h.id}"
+                            th:data-course="${courseId}">
+                        删除
+                    </button>
+                </div>
+            </div>
+
+            <!-- 发布作业模态框 -->
+            <div id="publishModal" class="modal">
+                <div class="modal-content">
+                    <h3>发布作业</h3>
+                    <input type="hidden" id="publishHomeworkId">
+                    <input type="hidden" id="courseId" th:value="${courseId}">
+                    <label>截止时间</label>
+                    <input type="datetime-local" id="deadline">
+                    <label>选择班级</label>
+                    <select id="classIds" multiple size="5" style="width: 100%; padding: 5px; margin-bottom: 10px;">
+                        <option disabled selected>请选择班级</option>
+                    </select>
+                    <div class="modal-actions">
+                        <button onclick="confirmPublish()" class="btn-primary">确认发布</button>
+                        <button onclick="closeModal()" class="btn-cancel">取消</button>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${homeworkList == null or #lists.isEmpty(homeworkList)}"
+                 style="text-align: center; padding: 60px 20px; color: #999;">
+                <i class="fa-solid fa-file-contract" style="font-size: 48px; margin-bottom: 15px; opacity: 0.3;"></i>
+                <div style="font-size: 16px;">暂无作业</div>
+            </div>
+        </div>
+
+        <!-- ===== 考试内容 ===== -->
+        <div th:if="${contentType == 'exam'}">
+            <div class="content-header">
+                <a class="add-class-btn" th:href="@{/teacher/course/exam/create-page(courseId=${course.id})}">
+                    + 新建考试
+                </a>
+            </div>
+
+            <div class="exam-list-wrapper" th:if="${not #lists.isEmpty(examList)}">
+                <div th:each="e : ${examList}"
+                     th:if="${e != null}"
+                     class="homework-item exam-row"
+                     th:with="now=${#temporals.createNow()},
+                              examState=${e.startTime == null || e.endTime == null ? 'draft' : (now.isBefore(e.startTime) ? 'upcoming' : (now.isAfter(e.endTime) ? 'ended' : 'ongoing'))},
+                              ds=${e.startTime != null ? #temporals.format(e.startTime, 'yyyy-MM-dd') + 'T' + #temporals.format(e.startTime, 'HH:mm') : ''},
+                              de=${e.endTime != null ? #temporals.format(e.endTime, 'yyyy-MM-dd') + 'T' + #temporals.format(e.endTime, 'HH:mm') : ''}"
+                     th:attr="data-exam-id=${e.id},
+                              data-course-id=${courseId},
+                              data-exam-state=${examState},
+                              data-exam-start=${ds},
+                              data-exam-end=${de}">
+                    <div class="title" th:text="${e.title}">考试标题</div>
+                    <div class="time">
+                        <span th:if="${e.startTime != null and e.endTime != null}"
+                              th:text="'考试时间：' + ${#temporals.format(e.startTime, 'yyyy-MM-dd HH:mm')} + ' - ' + ${#temporals.format(e.endTime, 'yyyy-MM-dd HH:mm')}">
+                        </span>
+                        <span th:unless="${e.startTime != null and e.endTime != null}"
+                              th:text="'创建时间：' + ${e.createTime != null ? #temporals.format(e.createTime, 'yyyy-MM-dd HH:mm') : '—'}">
+                        </span>
+                    </div>
+                    <div class="homework-classes"
+                         th:if="${examClassNamesMap[e.id] != null and examClassNamesMap[e.id] != ''}">
+                        <span th:text="'发布班级：' + ${examClassNamesMap[e.id]}"></span>
+                    </div>
+                    <div class="status"
+                         th:classappend="${examState == 'draft'} ? 'draft' : (${examState == 'upcoming'} ? 'published' : (${examState == 'ongoing'} ? 'published' : 'closed'))"
+                         th:text="${examState == 'draft'} ? '未发布' : (${examState == 'upcoming'} ? '未开始' : (${examState == 'ongoing'} ? '进行中' : '已结束'))">
+                    </div>
+                    <div class="exam-item-actions">
+                        <button type="button" class="publish-btn exam-publish-btn"
+                                th:if="${examState == 'draft'}"
+                                th:attr="data-exam-id=${e.id}, data-course-id=${courseId}">
+                            发布
+                        </button>
+                        <button type="button" class="edit-btn exam-edit-questions-btn"
+                                th:if="${examState == 'draft'}"
+                                th:attr="data-exam-id=${e.id}, data-course-id=${courseId}">
+                            编辑题目
+                        </button>
+                        <button type="button" class="edit-btn exam-edit-schedule-btn"
+                                th:if="${examState == 'upcoming'}"
+                                th:attr="data-exam-id=${e.id}, data-course-id=${courseId}">
+                            修改时间
+                        </button>
+                        <button type="button" class="delete-btn exam-delete-btn"
+                                th:attr="data-exam-id=${e.id}, data-course-id=${courseId}">
+                            删除
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${examList == null or #lists.isEmpty(examList)}"
+                style="text-align: center; padding: 60px 20px; color: #999;">
+                <i class="fa-solid fa-vial" style="font-size: 48px; margin-bottom: 15px; opacity: 0.3;"></i>
+                <div style="font-size: 16px;">暂无考试</div>
+            </div>
+        </div>
+        <!-- ===== 资源内容 ===== -->
+        <div th:if="${contentType == 'resource'}">
+            <div class="content-header" style="align-items: flex-start; gap: 12px;">
+                <form th:action="@{/teacher/course/{id}/resource/upload(id=${course.id})}"
+                      method="post" enctype="multipart/form-data"
+                      style="display: flex; align-items: center; gap: 10px; margin: 0; flex-wrap: wrap;"
+                      th:if="${canManageResources}">
+                    <input type="file" name="file" accept=".pdf,.docx,.pptx" required
+                           style="border: 1px solid #d9d9d9; padding: 6px 10px; border-radius: 6px;"/>
+                    <button type="submit" class="add-class-btn">上传资源</button>
+                </form>
+            </div>
+            <div th:if="${success != null}" class="alert alert-success" th:text="${success}"></div>
+            <div th:if="${error != null}" class="alert alert-danger" th:text="${error}"></div>
+            <div th:if="${coursewareList != null and !#lists.isEmpty(coursewareList)}" class="resource-table-wrapper">
+                <table class="resource-table">
+                    <thead>
+                    <tr>
+                        <th>文件名</th>
+                        <th>大小</th>
+                        <th>上传时间</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${coursewareList}" style="cursor: pointer;" th:data-url="${item.url}">
+                        <td th:text="${item.filename}"></td>
+                        <td th:text="${#numbers.formatDecimal(item.size / 1024, 0, 0)} + ' KB'"></td>
+                        <td th:text="${item.uploadTime != null ? #temporals.format(item.uploadTime,'yyyy-MM-dd HH:mm') : '-'}"></td>
+                        <td>
+                            <form th:action="@{/teacher/course/{courseId}/resource/{coursewareId}/delete(courseId=${course.id},coursewareId=${item.id})}"
+                                  method="post" onsubmit="event.stopPropagation();" th:if="${canManageResources}">
+                                <button type="submit" class="btn btn-sm btn-danger" style="background:#dc3545; border:none; padding:4px 10px; border-radius:4px; color:white; cursor:pointer;">删除</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div th:if="${coursewareList == null or #lists.isEmpty(coursewareList)}"
+                 style="text-align: center; padding: 60px 20px; color: #999;">
+                <i class="fa-solid fa-folder-open" style="font-size: 48px; margin-bottom: 15px; opacity: 0.3;"></i>
+                <div style="font-size: 16px;">暂无资源</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 修改截止时间模态框 -->
+<div id="deadlineModal" class="modal">
+    <div class="modal-content">
+        <h3>修改截止时间</h3>
+        <label>新截止时间</label>
+        <input type="datetime-local" id="newDeadline">
+        <div class="modal-actions">
+            <button onclick="confirmUpdateDeadline()">确认</button>
+            <button onclick="closeDeadlineModal()">取消</button>
+        </div>
+    </div>
+</div>
+
+<!-- 发布考试（课程页） -->
+<div id="examPublishModal" class="modal">
+    <div class="modal-content">
+        <h3>发布考试</h3>
+        <input type="hidden" id="examPublishExamId">
+        <input type="hidden" id="examPublishCourseId">
+        <label>开始时间</label>
+        <input type="datetime-local" id="examPublishStartTime">
+        <label>结束时间</label>
+        <input type="datetime-local" id="examPublishEndTime">
+        <label>选择班级</label>
+        <select id="examPublishClassIds" multiple size="5" style="width:100%; padding:5px; margin-bottom:10px;">
+            <option disabled selected>请选择班级</option>
+        </select>
+        <div class="modal-actions">
+            <button type="button" onclick="confirmExamPublish()" class="btn-primary">确认发布</button>
+            <button type="button" onclick="closeExamPublishModal()" class="btn-cancel">取消</button>
+        </div>
+    </div>
+</div>
+
+<!-- 修改考试时间（未开始） -->
+<div id="examScheduleModal" class="modal">
+    <div class="modal-content">
+        <h3>修改考试时间</h3>
+        <input type="hidden" id="examScheduleExamId">
+        <input type="hidden" id="examScheduleCourseId">
+        <label>开始时间</label>
+        <input type="datetime-local" id="examScheduleStartTime">
+        <label>结束时间</label>
+        <input type="datetime-local" id="examScheduleEndTime">
+        <label>选择班级</label>
+        <select id="examScheduleClassIds" multiple size="5" style="width:100%; padding:5px; margin-bottom:10px;">
+            <option disabled selected>请选择班级</option>
+        </select>
+        <div class="modal-actions">
+            <button type="button" onclick="confirmExamScheduleUpdate()" class="btn-primary">保存</button>
+            <button type="button" onclick="closeExamScheduleModal()" class="btn-cancel">取消</button>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/teacher/homework.js}"></script>
+<script th:src="@{/js/teacher/exam.js}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

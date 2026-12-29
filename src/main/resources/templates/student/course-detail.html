@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${course.name}">课程详情</title>
+    <link rel="stylesheet" th:href="@{/css/student/course-detail.css}">
+    <!-- 引入 FontAwesome 图标库（可选） -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <!-- 左侧侧边栏 -->
+    <div class="course-sidebar">
+        <img class="course-cover"
+             th:src="${course.coverImage != null ? course.coverImage : '/images/course-default.jpg'}"
+             alt="课程封面">
+        <div class="course-name" th:text="${course.name}">课程名称</div>
+        <div class="course-info">
+            <div>教师：<span th:text="${course.teacherName}"></span></div>
+            <div>学期：<span th:text="${course.startTime} + ' ~ ' + ${course.endTime}"></span></div>
+        </div>
+        <div class="menu">
+            <a href="#" data-tab="homework" class="active"><i class="fa-solid fa-pen-to-square"></i> 作业</a>
+            <a href="#" data-tab="exam"><i class="fa-solid fa-vial"></i> 考试</a>
+            <a href="#" data-tab="resource"><i class="fa-solid fa-folder-open"></i> 资源</a>
+            <a href="#" data-tab="notice"><i class="fa-solid fa-bell"></i> 通知</a>
+            <a href="/student/index"><i class="fa-solid fa-home"></i> 首页</a>
+        </div>
+    </div>
+
+    <!-- 右侧主内容 -->
+    <div class="content">
+        <!-- 作业列表 -->
+        <div id="homework-tab" class="tab-content active">
+            <div class="content-header">
+                <h2>课程作业</h2>
+            </div>
+            <div id="homework-list" class="item-list">
+                <!-- 动态渲染作业 -->
+            </div>
+        </div>
+
+        <!-- 考试列表 -->
+        <div id="exam-tab" class="tab-content">
+            <div class="content-header">
+                <h2>课程考试</h2>
+            </div>
+            <div id="exam-list" class="item-list">
+                <!-- 动态渲染考试 -->
+            </div>
+        </div>
+
+        <!-- 资源列表 -->
+        <div id="resource-tab" class="tab-content">
+            <div class="content-header">
+                <h2>课程资源</h2>
+            </div>
+            <div id="resource-list" class="resource-list">
+                <!-- 动态渲染资源 -->
+            </div>
+        </div>
+
+        <!-- 通知列表 -->
+        <div id="notice-tab" class="tab-content">
+            <div class="content-header">
+                <h2>课程通知</h2>
+            </div>
+            <div id="notice-list" class="item-list">
+                <!-- 动态渲染通知 -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var courseId = /*[[${course.id}]]*/ 0;
+    /*]]>*/
+</script>
+<script th:src="@{/js/student/course-detail.js}"></script>
+</body>
+</html>
